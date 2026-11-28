@@ -3,270 +3,214 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manage Orders — PetShop Admin</title>
+  <title>Orders - PetShop Admin</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
 
-  <div class="admin-layout">
+  <div class="admin-page">
 
-    <!-- Admin Sidebar Navigation -->
-    <aside class="admin-sidebar">
+    <aside class="sidebar">
       <a href="admin-dashboard.html" class="logo">Pet<span>Shop</span></a>
-      <span class="sidebar-tag">Admin Panel</span>
-
+      <p>Admin Panel</p>
       <nav>
-        <p class="sidebar-heading">Management</p>
-        <ul class="sidebar-links">
+        <ul>
           <li><a href="admin-dashboard.html">Dashboard</a></li>
           <li><a href="admin-inventory.html">Pets &amp; Products</a></li>
           <li><a href="admin-orders.html" class="active">Orders</a></li>
           <li><a href="admin-customers.html">Customers</a></li>
         </ul>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <ul class="sidebar-links">
+        <hr>
+        <ul>
           <li><a href="../index.html">View Store</a></li>
           <li><a href="admin-login.html">Log Out</a></li>
         </ul>
-      </div>
+      </nav>
     </aside>
 
-    <!-- Main Content -->
     <main class="admin-main">
-      <header class="admin-header">
+      <div class="page-title">
         <div>
           <h1>Customer Orders</h1>
-          <p>8 orders &bull; 3 active &bull; flat delivery fee of 50 EGP</p>
+          <p>8 orders, 3 active. Delivery fee is 50 EGP for every order.</p>
         </div>
-      </header>
-
-      <div class="admin-content">
-
-        <section class="panel">
-          <div class="panel-header">
-            <h2>All Orders</h2>
-            <span class="panel-hint">Change a status, then save</span>
-          </div>
-
-          <!-- Phase 1 (front-end only): status changes are not saved. -->
-          <form action="#" method="get">
-            <div class="table-scroll">
-              <table class="admin-table">
-                <thead>
-                  <tr>
-                    <th>Order</th>
-                    <th>Customer</th>
-                    <th>Delivery Address</th>
-                    <th>Items</th>
-                    <th>Total</th>
-                    <th>Payment</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><span class="cell-strong">#ORD-2048</span><span class="cell-sub">20 Nov 2026</span></td>
-                    <td><span class="cell-strong">Mona Hassan</span><span class="cell-sub">010 2345 6781</span></td>
-                    <td class="cell-wrap">14 El-Nozha St, Heliopolis, Cairo</td>
-                    <td>
-                      <ul class="items-list">
-                        <li>Max — Golden Retriever <span class="qty">&times;1</span></li>
-                      </ul>
-                    </td>
-                    <td class="cell-strong">8,550 EGP</td>
-                    <td>Cash on Delivery</td>
-                    <td>
-                      <select name="status-2048" class="status-select" aria-label="Status for order ORD-2048">
-                        <option value="pending" selected>Pending</option>
-                        <option value="processing">Processing</option>
-                        <option value="shipped">Shipped</option>
-                        <option value="delivered">Delivered</option>
-                        <option value="cancelled">Cancelled</option>
-                      </select>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td><span class="cell-strong">#ORD-2047</span><span class="cell-sub">19 Nov 2026</span></td>
-                    <td><span class="cell-strong">Omar Khaled</span><span class="cell-sub">011 5678 1234</span></td>
-                    <td class="cell-wrap">7 Abbas El-Akkad St, Nasr City, Cairo</td>
-                    <td>
-                      <ul class="items-list">
-                        <li>Puppy Growth Dry Kibble <span class="qty">&times;2</span></li>
-                        <li>Cotton Rope Tug Toy <span class="qty">&times;1</span></li>
-                      </ul>
-                    </td>
-                    <td class="cell-strong">2,570 EGP</td>
-                    <td>Credit Card</td>
-                    <td>
-                      <select name="status-2047" class="status-select" aria-label="Status for order ORD-2047">
-                        <option value="pending">Pending</option>
-                        <option value="processing" selected>Processing</option>
-                        <option value="shipped">Shipped</option>
-                        <option value="delivered">Delivered</option>
-                        <option value="cancelled">Cancelled</option>
-                      </select>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td><span class="cell-strong">#ORD-2046</span><span class="cell-sub">18 Nov 2026</span></td>
-                    <td><span class="cell-strong">Nour Adel</span><span class="cell-sub">012 3456 7890</span></td>
-                    <td class="cell-wrap">22 Gameat El-Dewal St, Mohandessin, Giza</td>
-                    <td>
-                      <ul class="items-list">
-                        <li>Multi-Level Cat Tree <span class="qty">&times;1</span></li>
-                      </ul>
-                    </td>
-                    <td class="cell-strong">1,500 EGP</td>
-                    <td>Credit Card</td>
-                    <td>
-                      <select name="status-2046" class="status-select" aria-label="Status for order ORD-2046">
-                        <option value="pending">Pending</option>
-                        <option value="processing">Processing</option>
-                        <option value="shipped" selected>Shipped</option>
-                        <option value="delivered">Delivered</option>
-                        <option value="cancelled">Cancelled</option>
-                      </select>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td><span class="cell-strong">#ORD-2045</span><span class="cell-sub">16 Nov 2026</span></td>
-                    <td><span class="cell-strong">Youssef Tarek</span><span class="cell-sub">015 1122 3344</span></td>
-                    <td class="cell-wrap">5 Road 9, Maadi, Cairo</td>
-                    <td>
-                      <ul class="items-list">
-                        <li>Adjustable Padded Collar <span class="qty">&times;2</span></li>
-                      </ul>
-                    </td>
-                    <td class="cell-strong">730 EGP</td>
-                    <td>Cash on Delivery</td>
-                    <td>
-                      <select name="status-2045" class="status-select" aria-label="Status for order ORD-2045">
-                        <option value="pending">Pending</option>
-                        <option value="processing">Processing</option>
-                        <option value="shipped">Shipped</option>
-                        <option value="delivered" selected>Delivered</option>
-                        <option value="cancelled">Cancelled</option>
-                      </select>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td><span class="cell-strong">#ORD-2044</span><span class="cell-sub">15 Nov 2026</span></td>
-                    <td><span class="cell-strong">Salma Ibrahim</span><span class="cell-sub">010 9988 7766</span></td>
-                    <td class="cell-wrap">31 Fouad St, Raml Station, Alexandria</td>
-                    <td>
-                      <ul class="items-list">
-                        <li>Puppy Growth Dry Kibble <span class="qty">&times;1</span></li>
-                      </ul>
-                    </td>
-                    <td class="cell-strong">1,200 EGP</td>
-                    <td>Credit Card</td>
-                    <td>
-                      <select name="status-2044" class="status-select" aria-label="Status for order ORD-2044">
-                        <option value="pending">Pending</option>
-                        <option value="processing">Processing</option>
-                        <option value="shipped">Shipped</option>
-                        <option value="delivered" selected>Delivered</option>
-                        <option value="cancelled">Cancelled</option>
-                      </select>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td><span class="cell-strong">#ORD-2043</span><span class="cell-sub">13 Nov 2026</span></td>
-                    <td><span class="cell-strong">Karim Mostafa</span><span class="cell-sub">011 4433 2211</span></td>
-                    <td class="cell-wrap">9 El-Merghany St, Heliopolis, Cairo</td>
-                    <td>
-                      <ul class="items-list">
-                        <li>Cotton Rope Tug Toy <span class="qty">&times;3</span></li>
-                      </ul>
-                    </td>
-                    <td class="cell-strong">710 EGP</td>
-                    <td>Cash on Delivery</td>
-                    <td>
-                      <select name="status-2043" class="status-select" aria-label="Status for order ORD-2043">
-                        <option value="pending">Pending</option>
-                        <option value="processing">Processing</option>
-                        <option value="shipped">Shipped</option>
-                        <option value="delivered">Delivered</option>
-                        <option value="cancelled" selected>Cancelled</option>
-                      </select>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td><span class="cell-strong">#ORD-2042</span><span class="cell-sub">10 Nov 2026</span></td>
-                    <td><span class="cell-strong">Hana Sherif</span><span class="cell-sub">012 7766 5544</span></td>
-                    <td class="cell-wrap">18 Mostafa El-Nahas St, Nasr City, Cairo</td>
-                    <td>
-                      <ul class="items-list">
-                        <li>Adjustable Padded Collar <span class="qty">&times;1</span></li>
-                        <li>Cotton Rope Tug Toy <span class="qty">&times;1</span></li>
-                      </ul>
-                    </td>
-                    <td class="cell-strong">610 EGP</td>
-                    <td>Credit Card</td>
-                    <td>
-                      <select name="status-2042" class="status-select" aria-label="Status for order ORD-2042">
-                        <option value="pending">Pending</option>
-                        <option value="processing">Processing</option>
-                        <option value="shipped">Shipped</option>
-                        <option value="delivered" selected>Delivered</option>
-                        <option value="cancelled">Cancelled</option>
-                      </select>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td><span class="cell-strong">#ORD-2041</span><span class="cell-sub">8 Nov 2026</span></td>
-                    <td><span class="cell-strong">Mona Hassan</span><span class="cell-sub">010 2345 6781</span></td>
-                    <td class="cell-wrap">14 El-Nozha St, Heliopolis, Cairo</td>
-                    <td>
-                      <ul class="items-list">
-                        <li>Puppy Growth Dry Kibble <span class="qty">&times;1</span></li>
-                        <li>Cotton Rope Tug Toy <span class="qty">&times;2</span></li>
-                      </ul>
-                    </td>
-                    <td class="cell-strong">1,640 EGP</td>
-                    <td>Cash on Delivery</td>
-                    <td>
-                      <select name="status-2041" class="status-select" aria-label="Status for order ORD-2041">
-                        <option value="pending">Pending</option>
-                        <option value="processing">Processing</option>
-                        <option value="shipped">Shipped</option>
-                        <option value="delivered" selected>Delivered</option>
-                        <option value="cancelled">Cancelled</option>
-                      </select>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="table-footer">
-              <p>Totals include the 50 EGP delivery fee.</p>
-              <div class="row-actions">
-                <button type="reset" class="btn-secondary">Undo Changes</button>
-                <button type="submit" class="btn-primary">Save Status Changes</button>
-              </div>
-            </div>
-          </form>
-        </section>
-
       </div>
 
-      <footer>
-        <p>&copy; 2026 PetShop Online Store — Admin Panel</p>
-      </footer>
+      <section class="panel">
+        <div class="panel-top">
+          <h2>All Orders</h2>
+          <span>Change a status, then click Save</span>
+        </div>
+
+        <form action="#" method="post">
+          <table>
+            <tr>
+              <th>Order</th>
+              <th>Customer</th>
+              <th>Delivery Address</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Payment</th>
+              <th>Status</th>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2048</strong><br><small>20 Nov 2026</small></td>
+              <td><strong>Mona Hassan</strong><br><small>010 2345 6781</small></td>
+              <td>14 El-Nozha St, Heliopolis, Cairo</td>
+              <td>Max — Golden Retriever x1</td>
+              <td><strong>8,550 EGP</strong></td>
+              <td>Cash on Delivery</td>
+              <td>
+                <select name="status2048">
+                  <option value="pending" selected>Pending</option>
+                  <option value="processing">Processing</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2047</strong><br><small>19 Nov 2026</small></td>
+              <td><strong>Omar Khaled</strong><br><small>011 5678 1234</small></td>
+              <td>7 Abbas El-Akkad St, Nasr City, Cairo</td>
+              <td>Puppy Growth Dry Kibble x2<br>Cotton Rope Tug Toy x1</td>
+              <td><strong>2,570 EGP</strong></td>
+              <td>Credit Card</td>
+              <td>
+                <select name="status2047">
+                  <option value="pending">Pending</option>
+                  <option value="processing" selected>Processing</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2046</strong><br><small>18 Nov 2026</small></td>
+              <td><strong>Nour Adel</strong><br><small>012 3456 7890</small></td>
+              <td>22 Gameat El-Dewal St, Mohandessin, Giza</td>
+              <td>Multi-Level Cat Tree x1</td>
+              <td><strong>1,500 EGP</strong></td>
+              <td>Credit Card</td>
+              <td>
+                <select name="status2046">
+                  <option value="pending">Pending</option>
+                  <option value="processing">Processing</option>
+                  <option value="shipped" selected>Shipped</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2045</strong><br><small>16 Nov 2026</small></td>
+              <td><strong>Youssef Tarek</strong><br><small>015 1122 3344</small></td>
+              <td>5 Road 9, Maadi, Cairo</td>
+              <td>Adjustable Padded Collar x2</td>
+              <td><strong>730 EGP</strong></td>
+              <td>Cash on Delivery</td>
+              <td>
+                <select name="status2045">
+                  <option value="pending">Pending</option>
+                  <option value="processing">Processing</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="delivered" selected>Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2044</strong><br><small>15 Nov 2026</small></td>
+              <td><strong>Salma Ibrahim</strong><br><small>010 9988 7766</small></td>
+              <td>31 Fouad St, Raml Station, Alexandria</td>
+              <td>Puppy Growth Dry Kibble x1</td>
+              <td><strong>1,200 EGP</strong></td>
+              <td>Credit Card</td>
+              <td>
+                <select name="status2044">
+                  <option value="pending">Pending</option>
+                  <option value="processing">Processing</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="delivered" selected>Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2043</strong><br><small>13 Nov 2026</small></td>
+              <td><strong>Karim Mostafa</strong><br><small>011 4433 2211</small></td>
+              <td>9 El-Merghany St, Heliopolis, Cairo</td>
+              <td>Cotton Rope Tug Toy x3</td>
+              <td><strong>710 EGP</strong></td>
+              <td>Cash on Delivery</td>
+              <td>
+                <select name="status2043">
+                  <option value="pending">Pending</option>
+                  <option value="processing">Processing</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="cancelled" selected>Cancelled</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2042</strong><br><small>10 Nov 2026</small></td>
+              <td><strong>Hana Sherif</strong><br><small>012 7766 5544</small></td>
+              <td>18 Mostafa El-Nahas St, Nasr City, Cairo</td>
+              <td>Adjustable Padded Collar x1<br>Cotton Rope Tug Toy x1</td>
+              <td><strong>610 EGP</strong></td>
+              <td>Credit Card</td>
+              <td>
+                <select name="status2042">
+                  <option value="pending">Pending</option>
+                  <option value="processing">Processing</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="delivered" selected>Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>#ORD-2041</strong><br><small>8 Nov 2026</small></td>
+              <td><strong>Mona Hassan</strong><br><small>010 2345 6781</small></td>
+              <td>14 El-Nozha St, Heliopolis, Cairo</td>
+              <td>Puppy Growth Dry Kibble x1<br>Cotton Rope Tug Toy x2</td>
+              <td><strong>1,640 EGP</strong></td>
+              <td>Cash on Delivery</td>
+              <td>
+                <select name="status2041">
+                  <option value="pending">Pending</option>
+                  <option value="processing">Processing</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="delivered" selected>Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </td>
+            </tr>
+          </table>
+
+          <div class="form-buttons">
+            <button type="button" class="btn-primary" onclick="saveStatus()">Save Changes</button>
+            <button type="reset" class="btn-secondary">Undo Changes</button>
+          </div>
+        </form>
+      </section>
     </main>
 
   </div>
+
+  <footer>
+    <p>&copy; 2026 PetShop Online Store</p>
+  </footer>
+
+  <script>
+    function saveStatus() {
+      alert("Order statuses saved");
+    }
+  </script>
 
 </body>
 </html>

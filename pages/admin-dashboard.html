@@ -3,141 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard — PetShop</title>
+  <title>Admin Dashboard - PetShop</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
 
-  <div class="admin-layout">
+  <div class="admin-page">
 
-    <!-- Admin Sidebar Navigation -->
-    <aside class="admin-sidebar">
+    <aside class="sidebar">
       <a href="admin-dashboard.html" class="logo">Pet<span>Shop</span></a>
-      <span class="sidebar-tag">Admin Panel</span>
-
+      <p>Admin Panel</p>
       <nav>
-        <p class="sidebar-heading">Management</p>
-        <ul class="sidebar-links">
+        <ul>
           <li><a href="admin-dashboard.html" class="active">Dashboard</a></li>
           <li><a href="admin-inventory.html">Pets &amp; Products</a></li>
           <li><a href="admin-orders.html">Orders</a></li>
           <li><a href="admin-customers.html">Customers</a></li>
         </ul>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <ul class="sidebar-links">
+        <hr>
+        <ul>
           <li><a href="../index.html">View Store</a></li>
           <li><a href="admin-login.html">Log Out</a></li>
         </ul>
-      </div>
+      </nav>
     </aside>
 
-    <!-- Main Content -->
     <main class="admin-main">
-      <header class="admin-header">
+      <div class="page-title">
         <div>
-          <h1>Dashboard Overview</h1>
+          <h1>Dashboard</h1>
           <p>Sunday, 22 November 2026</p>
         </div>
-        <span class="admin-user">Store Admin</span>
-      </header>
-
-      <div class="admin-content">
-
-        <!-- Summary Stat Cards -->
-        <section class="stats-grid" aria-label="Store summary">
-          <article class="stat-card">
-            <span class="stat-label">Total Pets</span>
-            <span class="stat-value">2</span>
-            <span class="stat-note">1 dog, 1 cat for adoption</span>
-          </article>
-
-          <article class="stat-card products">
-            <span class="stat-label">Products in Stock</span>
-            <span class="stat-value">91</span>
-            <span class="stat-note">Units across 4 products</span>
-          </article>
-
-          <article class="stat-card orders">
-            <span class="stat-label">Active Orders</span>
-            <span class="stat-value">3</span>
-            <span class="stat-note">1 pending, 1 processing, 1 shipped</span>
-          </article>
-
-          <article class="stat-card customers">
-            <span class="stat-label">Registered Customers</span>
-            <span class="stat-value">8</span>
-            <span class="stat-note">7 active, 1 suspended</span>
-          </article>
-        </section>
-
-        <!-- Recent Orders -->
-        <section class="panel">
-          <div class="panel-header">
-            <h2>Recent Orders</h2>
-            <a href="admin-orders.html">View All &rarr;</a>
-          </div>
-          <div class="table-scroll">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Order ID</th>
-                  <th>Customer</th>
-                  <th>Date</th>
-                  <th>Total</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="cell-strong">#ORD-2048</td>
-                  <td>Mona Hassan</td>
-                  <td>20 Nov 2026</td>
-                  <td>8,550 EGP</td>
-                  <td><span class="status-badge status-pending">Pending</span></td>
-                </tr>
-                <tr>
-                  <td class="cell-strong">#ORD-2047</td>
-                  <td>Omar Khaled</td>
-                  <td>19 Nov 2026</td>
-                  <td>2,570 EGP</td>
-                  <td><span class="status-badge status-processing">Processing</span></td>
-                </tr>
-                <tr>
-                  <td class="cell-strong">#ORD-2046</td>
-                  <td>Nour Adel</td>
-                  <td>18 Nov 2026</td>
-                  <td>1,500 EGP</td>
-                  <td><span class="status-badge status-shipped">Shipped</span></td>
-                </tr>
-                <tr>
-                  <td class="cell-strong">#ORD-2045</td>
-                  <td>Youssef Tarek</td>
-                  <td>16 Nov 2026</td>
-                  <td>730 EGP</td>
-                  <td><span class="status-badge status-delivered">Delivered</span></td>
-                </tr>
-                <tr>
-                  <td class="cell-strong">#ORD-2044</td>
-                  <td>Salma Ibrahim</td>
-                  <td>15 Nov 2026</td>
-                  <td>1,200 EGP</td>
-                  <td><span class="status-badge status-delivered">Delivered</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <strong>Store Admin</strong>
       </div>
 
-      <footer>
-        <p>&copy; 2026 PetShop Online Store — Admin Panel</p>
-      </footer>
+      <!-- Summary boxes -->
+      <section class="stats">
+        <div class="stat-box">
+          <h3>Total Pets</h3>
+          <p class="number">2</p>
+          <p>1 dog and 1 cat for adoption</p>
+        </div>
+        <div class="stat-box blue">
+          <h3>Products in Stock</h3>
+          <p class="number">91</p>
+          <p>Units across 4 products</p>
+        </div>
+        <div class="stat-box purple">
+          <h3>Active Orders</h3>
+          <p class="number">3</p>
+          <p>1 pending, 1 processing, 1 shipped</p>
+        </div>
+        <div class="stat-box green">
+          <h3>Registered Customers</h3>
+          <p class="number">8</p>
+          <p>7 active, 1 suspended</p>
+        </div>
+      </section>
+
+      <!-- Latest orders -->
+      <section class="panel">
+        <div class="panel-top">
+          <h2>Recent Orders</h2>
+          <a href="admin-orders.html">View All</a>
+        </div>
+        <table>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+          <tr>
+            <td><strong>#ORD-2048</strong></td>
+            <td>Mona Hassan</td>
+            <td>20 Nov 2026</td>
+            <td>8,550 EGP</td>
+            <td><span class="status yellow">Pending</span></td>
+          </tr>
+          <tr>
+            <td><strong>#ORD-2047</strong></td>
+            <td>Omar Khaled</td>
+            <td>19 Nov 2026</td>
+            <td>2,570 EGP</td>
+            <td><span class="status blue">Processing</span></td>
+          </tr>
+          <tr>
+            <td><strong>#ORD-2046</strong></td>
+            <td>Nour Adel</td>
+            <td>18 Nov 2026</td>
+            <td>1,500 EGP</td>
+            <td><span class="status purple">Shipped</span></td>
+          </tr>
+          <tr>
+            <td><strong>#ORD-2045</strong></td>
+            <td>Youssef Tarek</td>
+            <td>16 Nov 2026</td>
+            <td>730 EGP</td>
+            <td><span class="status green">Delivered</span></td>
+          </tr>
+          <tr>
+            <td><strong>#ORD-2044</strong></td>
+            <td>Salma Ibrahim</td>
+            <td>15 Nov 2026</td>
+            <td>1,200 EGP</td>
+            <td><span class="status green">Delivered</span></td>
+          </tr>
+        </table>
+      </section>
     </main>
 
   </div>
+
+  <footer>
+    <p>&copy; 2026 PetShop Online Store</p>
+  </footer>
 
 </body>
 </html>

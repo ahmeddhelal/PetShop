@@ -33,17 +33,16 @@
       <section class="auth-card" aria-labelledby="login-heading">
         <h2 id="login-heading">Customer Login</h2>
         <p class="auth-description">Already have an account? Sign in below.</p>
-        <form class="auth-form" action="#" method="post">
+        <form class="auth-form" action="#" method="post" onsubmit="return validateLogin()">
           <div class="form-field">
             <label for="login-email">Email Address</label>
-            <input id="login-email" name="login_email" type="email"
-                   autocomplete="username" placeholder="you@example.com" required>
+            <input id="login-email" name="login_email" type="text" placeholder="you@example.com">
+            <span class="error" id="login-email-error"></span>
           </div>
           <div class="form-field">
             <label for="login-password">Password</label>
-            <input id="login-password" name="login_password" type="password"
-                   autocomplete="current-password" placeholder="Enter your password"
-                   minlength="8" required>
+            <input id="login-password" name="login_password" type="password" placeholder="Enter your password">
+            <span class="error" id="login-password-error"></span>
           </div>
           <button type="submit" class="btn-primary auth-submit">Sign In</button>
         </form>
@@ -52,31 +51,31 @@
       <section class="auth-card" aria-labelledby="register-heading">
         <h2 id="register-heading">Create Account</h2>
         <p class="auth-description">Join PetShop to manage your orders and details.</p>
-        <form class="auth-form" action="#" method="post">
+        <form class="auth-form" action="#" method="post" onsubmit="return validateSignup()">
+          <div class="form-field">
+            <label for="register-name">Full Name</label>
+            <input id="register-name" name="name" type="text" placeholder="e.g. Mona Hassan">
+            <span class="error" id="register-name-error"></span>
+          </div>
           <div class="form-field">
             <label for="register-email">Email Address</label>
-            <input id="register-email" name="email" type="email"
-                   autocomplete="email" placeholder="you@example.com" required>
+            <input id="register-email" name="email" type="text" placeholder="you@example.com">
+            <span class="error" id="register-email-error"></span>
           </div>
           <div class="form-field">
             <label for="register-phone">Phone Number</label>
-            <input id="register-phone" name="phone" type="tel" autocomplete="tel"
-                   placeholder="e.g. +20 100 123 4567" minlength="8" maxlength="20"
-                   pattern="(?:[0-9+ \x2D]|\(|\)){8,20}"
-                   title="Enter 8 to 20 characters using digits, spaces, +, parentheses, or hyphens."
-                   required>
+            <input id="register-phone" name="phone" type="tel" placeholder="e.g. 01001234567">
+            <span class="error" id="register-phone-error"></span>
           </div>
           <div class="form-field">
             <label for="register-password">Password</label>
-            <input id="register-password" name="password" type="password"
-                   autocomplete="new-password" placeholder="Create a password"
-                   minlength="8" required>
+            <input id="register-password" name="password" type="password" placeholder="Create a password">
+            <span class="error" id="register-password-error"></span>
           </div>
           <div class="form-field">
             <label for="confirm-password">Confirm Password</label>
-            <input id="confirm-password" name="confirm_password" type="password"
-                   autocomplete="new-password" placeholder="Re-enter your password"
-                   minlength="8" required>
+            <input id="confirm-password" name="confirm_password" type="password" placeholder="Re-enter your password">
+            <span class="error" id="confirm-password-error"></span>
           </div>
           <button type="submit" class="btn-primary auth-submit">Create Account</button>
         </form>
@@ -88,18 +87,9 @@
     <p>&copy; 2026 PetShop Online Store</p>
   </footer>
 
-  <script>
-    const returnPage = new URLSearchParams(window.location.search).get("return");
-    const redirectAfterLogin = returnPage === "cart.html" ? returnPage : "../index.html";
+  <script src="../js/auth.js"></script>
 
-    document.querySelectorAll(".auth-form").forEach((form) => {
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        sessionStorage.setItem("petshopLoggedIn", "true");
-        window.location.href = redirectAfterLogin;
-      });
-    });
-  </script>
+  <script src="../js/nav.js"></script>
 
 </body>
 </html>

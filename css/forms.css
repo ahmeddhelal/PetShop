@@ -107,6 +107,12 @@
   box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
 }
 
+/* error messages written by js/auth.js */
+.error {
+  color: red;
+  font-size: 14px;
+}
+
 .payment-options {
   display: grid;
   gap: 0.75rem;

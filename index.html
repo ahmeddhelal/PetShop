@@ -153,16 +153,21 @@
   <script>
     const loginPrompt = document.getElementById("login-prompt");
 
-    loginPrompt.showModal();
+    // only show the popup if the user is not logged in and has not closed it before
+    if (sessionStorage.getItem("petshopLoggedIn") != "true" && sessionStorage.getItem("promptClosed") != "true") {
+      loginPrompt.showModal();
+    }
 
-    document.querySelector(".login-prompt-close").addEventListener("click", () => {
+    function closePrompt() {
       loginPrompt.close();
-    });
+      sessionStorage.setItem("promptClosed", "true");
+    }
 
-    document.getElementById("continue-browsing").addEventListener("click", () => {
-      loginPrompt.close();
-    });
+    document.querySelector(".login-prompt-close").addEventListener("click", closePrompt);
+    document.getElementById("continue-browsing").addEventListener("click", closePrompt);
   </script>
+
+  <script src="js/nav.js"></script>
 
 </body>
 </html>
