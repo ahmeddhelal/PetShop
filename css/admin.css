@@ -95,12 +95,17 @@
   color: #cbd5e1;
   text-decoration: none;
   font-weight: bold;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 .sidebar ul li a:hover,
 .sidebar ul li a.active {
   background-color: #b45309;
   color: white;
+}
+
+.sidebar ul li a:hover {
+  transform: translateX(3px);
 }
 
 .sidebar hr {
@@ -144,6 +149,12 @@
   border: 1px solid #e2e8f0;
   border-top: 4px solid #d97706;
   border-radius: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-7px) scale(1.02);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.16);
 }
 
 .stat-box.blue {
@@ -229,6 +240,10 @@ tr:hover {
   background-color: #fffbeb;
 }
 
+tbody tr {
+  transition: background-color 0.18s ease;
+}
+
 td small {
   color: #64748b;
 }
@@ -290,10 +305,20 @@ td img {
   font-size: 13px;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .small-btn:hover {
   background-color: #f1f5f9;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
 
 .red-text {

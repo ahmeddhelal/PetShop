@@ -115,10 +115,16 @@
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .remove-button:hover {
   background: #fee2e2;
+  transform: scale(1.14) rotate(-6deg);
+}
+
+.remove-button:active {
+  transform: scale(0.94);
 }
 
 .order-summary {

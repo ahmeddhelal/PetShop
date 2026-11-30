@@ -15,6 +15,11 @@
   --muted: #64748b;
   --border: #e2e8f0;
   --success: #16a34a;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -50,6 +55,11 @@ main {
   font-weight: 800;
   color: var(--secondary);
   text-decoration: none;
+  transition: transform 0.2s var(--motion-ease);
+}
+
+.logo:hover {
+  transform: translateY(-1px);
 }
 
 .logo span {
@@ -64,10 +74,24 @@ main {
 }
 
 .nav-links a {
+  position: relative;
   text-decoration: none;
   color: var(--text);
   font-weight: 600;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s var(--motion-ease);
+}
+
+.nav-links a:not(.btn-nav)::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.3rem;
+  left: 0;
+  height: 3px;
+  background-color: var(--primary);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s var(--motion-ease);
 }
 
 .nav-links a:hover,
@@ -75,15 +99,22 @@ main {
   color: var(--primary);
 }
 
+.nav-links a:not(.btn-nav):hover::after,
+.nav-links a:not(.btn-nav).active::after {
+  transform: scaleX(1);
+}
+
 .btn-nav {
   padding: 0.5rem 1.1rem;
   background-color: var(--primary);
   color: #ffffff !important;
   border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s var(--motion-ease);
 }
 
 .btn-nav:hover {
   background-color: var(--primary-dark);
+  transform: translateY(-1px);
 }
 
 /* Reusable Buttons */
@@ -96,7 +127,8 @@ main {
   font-weight: 600;
   border: none;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s var(--motion-ease), background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn-primary {
@@ -106,7 +138,8 @@ main {
 
 .btn-primary:hover {
   background-color: var(--primary-dark);
-  transform: translateY(-2px);
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(180, 83, 9, 0.28);
 }
 
 .btn-secondary {
@@ -117,11 +150,26 @@ main {
 
 .btn-secondary:hover {
   background-color: #f1f5f9;
-  transform: translateY(-2px);
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-nav:focus-visible,
+.nav-links a:focus-visible {
+  outline: 3px solid rgba(217, 119, 6, 0.4);
+  outline-offset: 3px;
 }
 
 /* Homepage login prompt */
-.login-prompt {
+.login-prompt,
+.logout-prompt {
   width: min(90%, 440px);
   margin: auto;
   padding: 0;
@@ -131,8 +179,15 @@ main {
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
 }
 
-.login-prompt::backdrop {
+.login-prompt[open],
+.logout-prompt[open] {
+  animation: dialog-enter 0.38s var(--motion-ease) both;
+}
+
+.login-prompt::backdrop,
+.logout-prompt::backdrop {
   background: rgba(15, 23, 42, 0.6);
+  animation: backdrop-enter 0.32s ease-out both;
 }
 
 .login-prompt-content {
@@ -179,6 +234,7 @@ main {
 .hero-content {
   max-width: 720px;
   margin: 0 auto;
+  animation: rise-in 0.8s var(--motion-ease) both;
 }
 
 .hero h1 {
@@ -237,12 +293,33 @@ main {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s var(--motion-ease), box-shadow 0.25s ease;
+  animation: card-enter 0.7s var(--motion-ease) both;
+}
+
+.card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.card:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.card:nth-child(6) {
+  animation-delay: 0.5s;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-9px) scale(1.02);
+  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.16);
 }
 
 .card-img {
@@ -250,6 +327,11 @@ main {
   height: 200px;
   object-fit: cover;
   background-color: #f1f5f9;
+  transition: transform 0.45s var(--motion-ease);
+}
+
+.card:hover .card-img {
+  transform: scale(1.08);
 }
 
 .card-body {
@@ -311,6 +393,48 @@ footer p {
   font-size: 0.9rem;
 }
 
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-enter {
+  from {
+    background: rgba(15, 23, 42, 0);
+  }
+  to {
+    background: rgba(15, 23, 42, 0.6);
+  }
+}
+
 /* Responsive Breakpoint */
 @media (max-width: 768px) {
   .navbar {
@@ -323,5 +447,18 @@ footer p {
   }
   .hero h1 {
     font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -132,6 +132,14 @@
   border: 1px solid var(--border);
   border-radius: 7px;
   cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.payment-choice:hover {
+  border-color: var(--primary);
+  background-color: #fffbeb;
+  transform: translateY(-1px);
 }
 
 .payment-choice input {
