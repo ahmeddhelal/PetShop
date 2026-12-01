@@ -3,213 +3,161 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manage Customers — PetShop Admin</title>
+  <title>Customers - PetShop Admin</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
 
-  <div class="admin-layout">
+  <div class="admin-page">
 
-    <!-- Admin Sidebar Navigation -->
-    <aside class="admin-sidebar">
+    <aside class="sidebar">
       <a href="admin-dashboard.html" class="logo">Pet<span>Shop</span></a>
-      <span class="sidebar-tag">Admin Panel</span>
-
+      <p>Admin Panel</p>
       <nav>
-        <p class="sidebar-heading">Management</p>
-        <ul class="sidebar-links">
+        <ul>
           <li><a href="admin-dashboard.html">Dashboard</a></li>
           <li><a href="admin-inventory.html">Pets &amp; Products</a></li>
           <li><a href="admin-orders.html">Orders</a></li>
           <li><a href="admin-customers.html" class="active">Customers</a></li>
         </ul>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <ul class="sidebar-links">
+        <hr>
+        <ul>
           <li><a href="../index.html">View Store</a></li>
           <li><a href="admin-login.html">Log Out</a></li>
         </ul>
-      </div>
+      </nav>
     </aside>
 
-    <!-- Main Content -->
     <main class="admin-main">
-      <header class="admin-header">
+      <div class="page-title">
         <div>
-          <h1>Customer Directory</h1>
-          <p>Registered store accounts and their order history</p>
+          <h1>Customers</h1>
+          <p>Registered accounts and their orders</p>
         </div>
-      </header>
-
-      <div class="admin-content">
-
-        <!-- Customer Directory Table -->
-        <section class="panel">
-          <div class="panel-header">
-            <h2>All Customers</h2>
-          </div>
-
-          <form class="table-toolbar" action="#" method="get">
-            <input type="search" name="q" placeholder="Search by name, email or phone..." aria-label="Search customers">
-            <button type="submit" class="btn-secondary">Search</button>
-          </form>
-
-          <div class="table-scroll">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Customer ID</th>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Phone</th>
-                  <th>Total Orders</th>
-                  <th>Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="cell-strong">C-1001</td>
-                  <td>
-                    <span class="cell-strong">Mona Hassan</span><span class="cell-sub">Heliopolis, Cairo</span>
-                  </td>
-                  <td>mona.hassan@example.com</td>
-                  <td>010 2345 6781</td>
-                  <td><a href="admin-orders.html" class="cell-link">2</a></td>
-                  <td><span class="status-badge status-active">Active</span></td>
-                  <td>
-                    <div class="row-actions">
-                      <button type="button" class="btn-sm btn-delete">Suspend</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td class="cell-strong">C-1002</td>
-                  <td>
-                    <span class="cell-strong">Omar Khaled</span><span class="cell-sub">Nasr City, Cairo</span>
-                  </td>
-                  <td>omar.khaled@example.com</td>
-                  <td>011 5678 1234</td>
-                  <td><a href="admin-orders.html" class="cell-link">1</a></td>
-                  <td><span class="status-badge status-active">Active</span></td>
-                  <td>
-                    <div class="row-actions">
-                      <button type="button" class="btn-sm btn-delete">Suspend</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td class="cell-strong">C-1003</td>
-                  <td>
-                    <span class="cell-strong">Nour Adel</span><span class="cell-sub">Mohandessin, Giza</span>
-                  </td>
-                  <td>nour.adel@example.com</td>
-                  <td>012 3456 7890</td>
-                  <td><a href="admin-orders.html" class="cell-link">1</a></td>
-                  <td><span class="status-badge status-active">Active</span></td>
-                  <td>
-                    <div class="row-actions">
-                      <button type="button" class="btn-sm btn-delete">Suspend</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td class="cell-strong">C-1004</td>
-                  <td>
-                    <span class="cell-strong">Youssef Tarek</span><span class="cell-sub">Maadi, Cairo</span>
-                  </td>
-                  <td>youssef.tarek@example.com</td>
-                  <td>015 1122 3344</td>
-                  <td><a href="admin-orders.html" class="cell-link">1</a></td>
-                  <td><span class="status-badge status-active">Active</span></td>
-                  <td>
-                    <div class="row-actions">
-                      <button type="button" class="btn-sm btn-delete">Suspend</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td class="cell-strong">C-1005</td>
-                  <td>
-                    <span class="cell-strong">Salma Ibrahim</span><span class="cell-sub">Raml Station, Alexandria</span>
-                  </td>
-                  <td>salma.ibrahim@example.com</td>
-                  <td>010 9988 7766</td>
-                  <td><a href="admin-orders.html" class="cell-link">1</a></td>
-                  <td><span class="status-badge status-active">Active</span></td>
-                  <td>
-                    <div class="row-actions">
-                      <button type="button" class="btn-sm btn-delete">Suspend</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td class="cell-strong">C-1006</td>
-                  <td>
-                    <span class="cell-strong">Karim Mostafa</span><span class="cell-sub">Heliopolis, Cairo</span>
-                  </td>
-                  <td>karim.mostafa@example.com</td>
-                  <td>011 4433 2211</td>
-                  <td><a href="admin-orders.html" class="cell-link">1</a></td>
-                  <td><span class="status-badge status-active">Active</span></td>
-                  <td>
-                    <div class="row-actions">
-                      <button type="button" class="btn-sm btn-delete">Suspend</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td class="cell-strong">C-1007</td>
-                  <td>
-                    <span class="cell-strong">Hana Sherif</span><span class="cell-sub">Nasr City, Cairo</span>
-                  </td>
-                  <td>hana.sherif@example.com</td>
-                  <td>012 7766 5544</td>
-                  <td><a href="admin-orders.html" class="cell-link">1</a></td>
-                  <td><span class="status-badge status-active">Active</span></td>
-                  <td>
-                    <div class="row-actions">
-                      <button type="button" class="btn-sm btn-delete">Suspend</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td class="cell-strong">C-1008</td>
-                  <td>
-                    <span class="cell-strong">Ali Fathy</span><span class="cell-sub">Tanta, Gharbia</span>
-                  </td>
-                  <td>ali.fathy@example.com</td>
-                  <td>010 5544 3322</td>
-                  <td>0</td>
-                  <td><span class="status-badge status-suspended">Suspended</span></td>
-                  <td>
-                    <div class="row-actions">
-                      <button type="button" class="btn-sm btn-activate">Activate</button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
       </div>
 
-      <footer>
-        <p>&copy; 2026 PetShop Online Store — Admin Panel</p>
-      </footer>
+      <section class="panel">
+        <div class="panel-top">
+          <h2>All Customers</h2>
+        </div>
+
+        <form class="search-row" action="#" method="get">
+          <input type="search" name="q" placeholder="Search by name, email or phone...">
+          <button type="submit" class="btn-secondary">Search</button>
+        </form>
+
+        <table>
+          <tr>
+            <th>Customer ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Total Orders</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+          <tr>
+            <td><strong>C-1001</strong></td>
+            <td><strong>Mona Hassan</strong><br><small>Heliopolis, Cairo</small></td>
+            <td>mona.hassan@example.com</td>
+            <td>010 2345 6781</td>
+            <td><a href="admin-orders.html">2</a></td>
+            <td><span class="status green" id="status1">Active</span></td>
+            <td><button class="small-btn red-text" id="btn1" onclick="changeStatus(1)">Suspend</button></td>
+          </tr>
+          <tr>
+            <td><strong>C-1002</strong></td>
+            <td><strong>Omar Khaled</strong><br><small>Nasr City, Cairo</small></td>
+            <td>omar.khaled@example.com</td>
+            <td>011 5678 1234</td>
+            <td><a href="admin-orders.html">1</a></td>
+            <td><span class="status green" id="status2">Active</span></td>
+            <td><button class="small-btn red-text" id="btn2" onclick="changeStatus(2)">Suspend</button></td>
+          </tr>
+          <tr>
+            <td><strong>C-1003</strong></td>
+            <td><strong>Nour Adel</strong><br><small>Mohandessin, Giza</small></td>
+            <td>nour.adel@example.com</td>
+            <td>012 3456 7890</td>
+            <td><a href="admin-orders.html">1</a></td>
+            <td><span class="status green" id="status3">Active</span></td>
+            <td><button class="small-btn red-text" id="btn3" onclick="changeStatus(3)">Suspend</button></td>
+          </tr>
+          <tr>
+            <td><strong>C-1004</strong></td>
+            <td><strong>Youssef Tarek</strong><br><small>Maadi, Cairo</small></td>
+            <td>youssef.tarek@example.com</td>
+            <td>015 1122 3344</td>
+            <td><a href="admin-orders.html">1</a></td>
+            <td><span class="status green" id="status4">Active</span></td>
+            <td><button class="small-btn red-text" id="btn4" onclick="changeStatus(4)">Suspend</button></td>
+          </tr>
+          <tr>
+            <td><strong>C-1005</strong></td>
+            <td><strong>Salma Ibrahim</strong><br><small>Raml Station, Alexandria</small></td>
+            <td>salma.ibrahim@example.com</td>
+            <td>010 9988 7766</td>
+            <td><a href="admin-orders.html">1</a></td>
+            <td><span class="status green" id="status5">Active</span></td>
+            <td><button class="small-btn red-text" id="btn5" onclick="changeStatus(5)">Suspend</button></td>
+          </tr>
+          <tr>
+            <td><strong>C-1006</strong></td>
+            <td><strong>Karim Mostafa</strong><br><small>Heliopolis, Cairo</small></td>
+            <td>karim.mostafa@example.com</td>
+            <td>011 4433 2211</td>
+            <td><a href="admin-orders.html">1</a></td>
+            <td><span class="status green" id="status6">Active</span></td>
+            <td><button class="small-btn red-text" id="btn6" onclick="changeStatus(6)">Suspend</button></td>
+          </tr>
+          <tr>
+            <td><strong>C-1007</strong></td>
+            <td><strong>Hana Sherif</strong><br><small>Nasr City, Cairo</small></td>
+            <td>hana.sherif@example.com</td>
+            <td>012 7766 5544</td>
+            <td><a href="admin-orders.html">1</a></td>
+            <td><span class="status green" id="status7">Active</span></td>
+            <td><button class="small-btn red-text" id="btn7" onclick="changeStatus(7)">Suspend</button></td>
+          </tr>
+          <tr>
+            <td><strong>C-1008</strong></td>
+            <td><strong>Ali Fathy</strong><br><small>Tanta, Gharbia</small></td>
+            <td>ali.fathy@example.com</td>
+            <td>010 5544 3322</td>
+            <td>0</td>
+            <td><span class="status red" id="status8">Suspended</span></td>
+            <td><button class="small-btn green-text" id="btn8" onclick="changeStatus(8)">Activate</button></td>
+          </tr>
+        </table>
+      </section>
     </main>
 
   </div>
 
+  <footer>
+    <p>&copy; 2026 PetShop Online Store</p>
+  </footer>
+
+  <script>
+    // switch a customer between Active and Suspended
+    function changeStatus(id) {
+      let status = document.getElementById("status" + id);
+      let button = document.getElementById("btn" + id);
+
+      if (status.innerHTML == "Active") {
+        status.innerHTML = "Suspended";
+        status.setAttribute("class", "status red");
+        button.innerHTML = "Activate";
+        button.setAttribute("class", "small-btn green-text");
+      } else {
+        status.innerHTML = "Active";
+        status.setAttribute("class", "status green");
+        button.innerHTML = "Suspend";
+        button.setAttribute("class", "small-btn red-text");
+      }
+    }
+  </script>
+  <script src="../js/nav.js"></script>
 </body>
 </html>
