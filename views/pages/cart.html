@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart — PetShop</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cart.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="../index.html" class="logo">Pet<span>Shop</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="shop.html">Shop &amp; Pets</a></li>
+        <li><a href="cart.html" class="active cart-nav-link" aria-current="page">Cart</a></li>
+        <li><a href="orders.html">My Orders</a></li>
+        <li><a href="admin-login.html">Admin</a></li>
+        <li><a href="auth.html" class="btn-nav">Login / Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="cart-page">
+    <div class="cart-heading">
+      <h1>Your Shopping Cart</h1>
+      <a href="shop.html" class="continue-shopping">Continue shopping</a>
+    </div>
+
+    <p id="cartMessage" class="cart-message" role="status" aria-live="polite">Loading your cart...</p>
+    <p id="cartLoginPrompt" class="cart-login-prompt" hidden>
+      Please sign in to view your cart. <a href="auth.html?return=cart.html">Sign in</a>
+    </p>
+
+    <div class="cart-layout">
+      <section class="cart-items" aria-labelledby="cart-items-heading">
+        <h2 id="cart-items-heading" class="visually-hidden">Items in your cart</h2>
+        <div class="table-scroll">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Unit Price</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Subtotal</th>
+                <th scope="col"><span class="visually-hidden">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="cartRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="order-summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Order Summary</h2>
+        <dl class="summary-lines">
+          <div>
+            <dt>Subtotal</dt>
+            <dd id="cartSubtotal">0 EGP</dd>
+          </div>
+          <div>
+            <dt>Delivery Fee</dt>
+            <dd id="cartDelivery">0 EGP</dd>
+          </div>
+          <div class="summary-total">
+            <dt>Total Price</dt>
+            <dd id="cartTotal">0 EGP</dd>
+          </div>
+        </dl>
+        <button id="clearCartButton" type="button" class="btn-secondary clear-cart-button" hidden>Clear Cart</button>
+        <a id="checkoutButton" href="checkout.html" class="btn-primary checkout-button" aria-disabled="true">Proceed to Checkout</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 PetShop Online Store</p>
+  </footer>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/cart.js"></script>
+
+</body>
+</html>

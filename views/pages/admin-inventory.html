@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pets &amp; Products - PetShop Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <div class="admin-page">
+
+    <aside class="sidebar">
+      <a href="admin-dashboard.html" class="logo">Pet<span>Shop</span></a>
+      <p>Admin Panel</p>
+      <nav>
+        <ul>
+          <li><a href="admin-dashboard.html">Dashboard</a></li>
+          <li><a href="admin-inventory.html" class="active">Pets &amp; Products</a></li>
+          <li><a href="admin-orders.html">Orders</a></li>
+          <li><a href="admin-customers.html">Customers</a></li>
+        </ul>
+        <hr>
+        <ul>
+          <li><a href="../index.html">View Store</a></li>
+          <li><a href="admin-login.html">Log Out</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <div class="page-title">
+        <div>
+          <h1>Pets &amp; Products</h1>
+          <p id="inventoryCount">Manage products saved in MongoDB.</p>
+        </div>
+        <a href="#item-form" class="btn-primary">+ Add New Item</a>
+      </div>
+
+      <!-- Inventory table -->
+      <section class="panel">
+        <div class="panel-top">
+          <h2>Inventory</h2>
+          <span>Low stock means fewer than 20 units</span>
+        </div>
+
+        <form class="search-row" action="#" method="get">
+          <input type="search" name="q" placeholder="Search by name or code...">
+          <select name="category">
+            <option value="">All Categories</option>
+            <option value="Pet - Dog">Pet - Dog</option>
+            <option value="Pet - Cat">Pet - Cat</option>
+            <option value="food">Food</option>
+            <option value="toys">Toys</option>
+            <option value="accessories">Accessories</option>
+          </select>
+          <button type="submit" class="btn-secondary">Filter</button>
+        </form>
+
+        <p id="inventoryMessage" role="status" aria-live="polite"></p>
+        <table id="inventoryTable">
+          <thead>
+            <tr>
+              <th>Picture</th>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryRows"></tbody>
+        </table>
+      </section>
+
+      <!-- Add / Edit form -->
+      <section class="panel" id="item-form">
+        <div class="panel-top">
+          <h2>Add / Edit Pet or Product</h2>
+        </div>
+
+        <form id="itemForm">
+          <div class="form-grid">
+            <div>
+              <label for="itemName">Name</label>
+              <input type="text" id="itemName" name="name" minlength="2" maxlength="120" required placeholder="e.g. Max - Golden Retriever">
+            </div>
+
+            <div>
+              <label for="itemCategory">Category</label>
+              <select id="itemCategory" name="category" required>
+                <option value="">Select a category</option>
+                <option value="Pet - Dog">Pet - Dog</option>
+                <option value="Pet - Cat">Pet - Cat</option>
+                <option value="Food">Food</option>
+                <option value="Toys">Toys</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="itemPrice">Price (EGP)</label>
+              <input type="number" id="itemPrice" name="price" min="0.01" max="10000000" step="0.01" required placeholder="e.g. 1150">
+            </div>
+
+            <div>
+              <label for="itemQuantity">Quantity</label>
+              <input type="number" id="itemQuantity" name="quantity" min="0" max="1000000" step="1" required placeholder="Available units">
+            </div>
+
+            <div class="full-width">
+              <label for="itemDescription">Description</label>
+              <textarea id="itemDescription" name="description" maxlength="2000" rows="4" placeholder="Product or pet details..."></textarea>
+            </div>
+
+            <div class="full-width">
+              <label for="itemImages">Pictures (JPEG, PNG, WebP or GIF; up to 5 MB each, max 5)</label>
+              <input type="file" id="itemImages" name="images" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+              <small id="imageHelp">Add at least one picture. Selecting pictures while editing replaces the existing pictures.</small>
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn-primary" id="saveItemButton">Save Item</button>
+            <button type="button" class="btn-secondary" id="clearItemButton">Clear</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 PetShop Online Store</p>
+  </footer>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/admin-auth.js"></script>
+  <script src="../js/admin-inventory.js"></script>
+  <script src="../js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers - PetShop Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <div class="admin-page">
+
+    <aside class="sidebar">
+      <a href="admin-dashboard.html" class="logo">Pet<span>Shop</span></a>
+      <p>Admin Panel</p>
+      <nav>
+        <ul>
+          <li><a href="admin-dashboard.html">Dashboard</a></li>
+          <li><a href="admin-inventory.html">Pets &amp; Products</a></li>
+          <li><a href="admin-orders.html">Orders</a></li>
+          <li><a href="admin-customers.html" class="active">Customers</a></li>
+        </ul>
+        <hr>
+        <ul>
+          <li><a href="../index.html">View Store</a></li>
+          <li><a href="admin-login.html">Log Out</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <div class="page-title">
+        <div>
+          <h1>Customers</h1>
+          <p>Registered accounts and their orders</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-top">
+          <h2>All Customers</h2>
+        </div>
+
+        <form class="search-row" action="#" method="get">
+          <input type="search" name="q" placeholder="Search by name, email or phone...">
+          <button type="submit" class="btn-secondary">Search</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Registered</th>
+            </tr>
+          </thead>
+          <tbody id="customerRows"></tbody>
+        </table>
+        <p id="customerMessage" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 PetShop Online Store</p>
+  </footer>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/admin-auth.js"></script>
+  <script src="../js/admin-customers.js"></script>
+  <script src="../js/nav.js"></script>
+</body>
+</html>

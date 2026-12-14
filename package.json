@@ -1,0 +1,28 @@
+{
+  "name": "petshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MVC-structured PetShop storefront with Express and MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^6.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.0.0",
+    "libphonenumber-js": "^1.13.18",
+    "mongoose": "^9.13.5",
+    "multer": "^2.0.0"
+  }
+}
